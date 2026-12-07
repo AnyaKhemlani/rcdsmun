@@ -19,7 +19,7 @@ function HomePage() {
   const stats = [
     { number: "5", label: "Conferences" },
     { number: "80", label: "Members" },
-    { number: "8", label: "Awards Won in 2026–27" }
+    { number: "14", label: "Awards Won in 2026–27" }
   ]
 
   const conferences = [
