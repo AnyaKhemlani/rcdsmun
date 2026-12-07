@@ -1,8 +1,6 @@
 import { useState, useEffect } from 'react'
 
-function HomePage({ setCurrentPage }) {
-  const [showPopup, setShowPopup] = useState(false)
-  const [selectedCommittee, setSelectedCommittee] = useState(null)
+function HomePage() {
   const [currentTopicIndex, setCurrentTopicIndex] = useState(0)
   const [displayedText, setDisplayedText] = useState('')
   const [isDeleting, setIsDeleting] = useState(false)
@@ -16,6 +14,45 @@ function HomePage({ setCurrentPage }) {
     "Alicia Levy (Social Media Manager)",
     "Helena Pierry (Website Manager)",
     "Olivia Pierry (Middle School Outreach Coordinator)"
+  ]
+
+  const stats = [
+    { number: "6", label: "Conferences" },
+    { number: "80", label: "Members" },
+    { number: "8", label: "Awards Won in 2026–27" }
+  ]
+
+  const conferences = [
+    { name: "GHSMUN", date: "October 24th" },
+    { name: "HoMMUNC", date: "November 1st" },
+    { name: "SHCMUN", date: "December 6th" },
+    { name: "BronxSci", date: "December 12th" },
+    { name: "CMUNCE", date: "January 14th - 17th" },
+    { name: "RCDSMUNC", date: "April 3rd" }
+  ]
+
+  const awardsByConference = [
+    {
+      conference: "GHSMUN",
+      date: "October 24th, 2026",
+      awards: [
+        { winner: "Ian Zhao ‘30", award: "Best Delegate", role: "Imam Yahya of Yemen in the 1916 Arab Revolt" },
+        { winner: "Grant Dinger ‘28", award: "Outstanding Delegate", role: "Emir Ibn Saud in the 1916 Arab Revolt" },
+        { winner: "Hannah Lewis ‘28", award: "Honorable Mention", role: "Ecuador in the Global Housing Crisis" },
+        { winner: "Jordanna Ponticelli ‘30", award: "Verbal Commendation", role: "the Netherlands in the Global Housing Crisis" }
+      ],
+      note: "Kevin Neilinger ‘27, Zara Khemlani ‘27, and Lillian Pereira ‘27 served as Chairs and Crisis Backroom Workers."
+    },
+    {
+      conference: "HoMMUNC",
+      date: "November 1st, 2026",
+      awards: [
+        { winner: "Zara Khemlani ‘27", award: "Honorable Mention", role: "Turkey in ECOFIN" },
+        { winner: "Kevin Neilinger ‘27", award: "Verbal Commendation", role: "Egypt in IMF" },
+        { winner: "Lavi Dao ‘29 & Ryan Chaice ‘29", award: "Verbal Commendation", role: "Japan in SOCHUM" },
+        { winner: "Xavier Reilly ‘27 & Jayan Kesavan ‘30", award: "Verbal Commendation", role: "Egypt in SOCHUM" }
+      ]
+    }
   ]
   
   useEffect(() => {
@@ -46,41 +83,6 @@ function HomePage({ setCurrentPage }) {
     return () => clearTimeout(timeout)
   }, [displayedText, isDeleting, currentTopicIndex])
 
-  const committees = {
-    "General Assembly": [
-      { 
-        name: "Economic and Financial Affairs Council (ECOFIN)", 
-        chairs: "Stephen Pinder and Felipe Quintero Ochoa",
-        topic: "Ethics of Artificial Intelligence in Business",
-        banner: "/media/ECOFIN.jpeg",
-        guide: "/media/background_guides/ECOFIN_background_guide.pdf"
-      }
-    ],
-    "Specialized Committee": [
-      { 
-        name: "United Nations Entity for Gender Equality and the Empowerment of Women (UN Women)", 
-        chairs: "Karter de la Fuente, Val He, and Ellora Shah",
-        topic: "The Equal Pay Act",
-        banner: "/media/UNWOMEN.jpeg",
-        guide: "/media/background_guides/UNWomen_background_guide.pdf"
-      }
-    ],
-    "Crisis Committee": [
-      { 
-        name: "House Un-American Activities Committee (HUAC)", 
-        chairs: "Xavier Reilly and Alison Gipstein",
-        topic: "The Cold War & McCarthyism",
-        banner: "/media/HUAC.jpeg",
-        guide: "/media/background_guides/HUAC_background_guide.pdf"
-      }
-    ]
-  }
-
-  const handleCommitteeClick = (committee) => {
-    setSelectedCommittee(committee)
-    setShowPopup(true)
-  }
-
   return (
     <div>
       {/* Full Screen Video/Logo Section */}
@@ -99,7 +101,7 @@ function HomePage({ setCurrentPage }) {
         {/* White overlay */}
         <div className="absolute top-0 left-0 w-full h-full bg-white opacity-40"></div>
         
-        {/* Club Crest - moved up */}
+        {/* Club Crest */}
         <div className="relative z-10 flex flex-col items-center -mt-20">
           <img 
             src="/media/DarkBlue.png" 
@@ -118,80 +120,22 @@ function HomePage({ setCurrentPage }) {
 
         {/* Scroll Indicator */}
         <div className="absolute bottom-8 z-10 text-navy text-xl font-semibold animate-bounce">
-          RCDSMUNC I Information Below
+          Scroll to Learn More
         </div>
       </div>
 
-      {/* Letter from the Secretariat */}
-      <section className="bg-blue-100 py-20">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-4xl font-bold text-navy mb-8 text-center">
-            Letter from the Secretariat
-          </h2>
-          <div className="bg-white rounded-xl shadow-lg p-8 md:p-12">
-            <p className="text-navy mb-4 leading-relaxed">
-              Dear Delegates and Faculty Advisors, 
-            </p>
-            <p className="text-navy mb-4 leading-relaxed">
-              We are honored and excited to invite you to the inaugural Rye Country Day School Model United Nations Conference (RCDSMUNC I), which will take place on Saturday, April 18th, 2026. RCDS is thrilled to have such an incredible group of students on campus, working together to find solutions to real world issues. 
-            </p>
-            <p className="text-navy mb-4 leading-relaxed">
-              The Secretariat, along with our faculty advisor, Mr. Murray, have been working diligently over the past year to coordinate our first conference. Our goal for RCDSMUNC I is to inspire delegates to collaborate while developing their knowledge on impactful global problems. 
-            </p>
-            <p className="text-navy mb-4 leading-relaxed">
-              Our three committees cover a variety of topics, including the ethics of AI in business, the Equal Pay Act, and the Cold War. 
-            </p>
-            <p className="text-navy mb-4 leading-relaxed">
-              Registration is now open, and each school is welcome to bring up to thirty delegates, so please reserve your students' spots here. We encourage you all to reach out to your chairs with any questions or concerns, and we wish everyone an amazing conference. Good luck!
-            </p>
-            <p className="text-navy leading-relaxed">
-              Best,
-            </p>
-            <p className="text-navy leading-relaxed">
-              Zara Khemlani & Kevin Neilinger 
-            </p>
-            <p className="text-navy leading-relaxed">
-              Secretaries-General of RCDSMUNC I
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Committees Section */}
-      <section className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-4xl font-bold text-navy mb-12 text-center">
-            Committees
-          </h2>
+      {/* By the Numbers */}
+      <section className="bg-white py-16">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-3xl font-bold text-navy mb-12 text-center">By the Numbers</h2>
           <div className="grid md:grid-cols-3 gap-12">
-            {Object.entries(committees).map(([category, comms]) => (
-              <div key={category}>
-                <h3 className="text-2xl font-bold text-navy mb-6 text-center">
-                  {category}
-                </h3>
-                <div className="space-y-6">
-                  {comms.map((committee, idx) => (
-                    <button
-                      key={idx}
-                      onClick={() => handleCommitteeClick(committee)}
-                      className="w-full bg-blue-50 hover:bg-blue-100 rounded-lg overflow-hidden transition-all hover:shadow-lg text-left"
-                    >
-                      <img 
-                        src={committee.banner} 
-                        alt={`${committee.name} banner`}
-                        className="w-full h-32 object-cover"
-                      />
-                      <div className="p-6">
-                        <h4 className="text-navy font-bold text-lg mb-2">{committee.name}</h4>
-                        <p className="text-navy mb-1">
-                          <span className="font-semibold">Chairs:</span> {committee.chairs}
-                        </p>
-                        <p className="text-navy">
-                          <span className="font-semibold">Topic:</span> {committee.topic}
-                        </p>
-                      </div>
-                    </button>
-                  ))}
+            {stats.map((stat, idx) => (
+              <div key={idx} className="text-center">
+                <div className="text-6xl md:text-7xl font-bold text-navy mb-4">
+                  {stat.number}
+                </div>
+                <div className="text-xl text-navy font-semibold">
+                  {stat.label}
                 </div>
               </div>
             ))}
@@ -199,76 +143,67 @@ function HomePage({ setCurrentPage }) {
         </div>
       </section>
 
-      {/* Popup Modal with PDF */}
-      {showPopup && selectedCommittee && (
-        <div 
-          className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4"
-          onClick={() => {
-            setShowPopup(false)
-            setSelectedCommittee(null)
-          }}
-        >
-          <div 
-            className="bg-white rounded-xl shadow-2xl w-full max-w-5xl h-[95vh] flex flex-col"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Header */}
-            <div className="p-6 border-b border-gray-200 flex justify-between items-start flex-shrink-0">
-              <div>
-                <h3 className="text-2xl font-bold text-navy mb-2">
-                  {selectedCommittee.name}
-                </h3>
-                <p className="text-navy">
-                  <span className="font-semibold">Topic:</span> {selectedCommittee.topic}
-                </p>
-              </div>
-              <button
-                onClick={() => {
-                  setShowPopup(false)
-                  setSelectedCommittee(null)
-                }}
-                className="text-gray-500 hover:text-gray-700"
-              >
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                </svg>
-              </button>
-            </div>
-
-            {/* PDF Viewer */}
-            <div className="flex-grow overflow-hidden min-h-0">
-              <iframe
-                src={selectedCommittee.guide}
-                className="w-full h-full"
-                title="Background Guide"
-              />
-            </div>
-
-            {/* Footer with Download Button */}
-            <div className="p-6 border-t border-gray-200 flex justify-between items-center flex-shrink-0">
-              <a
-                href={selectedCommittee.guide}
-                download
-                className="bg-navy text-white px-6 py-3 rounded-lg font-semibold hover:opacity-90 transition inline-flex items-center"
-              >
-                <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                </svg>
-                Download Background Guide
-              </a>
-              <button
-                onClick={() => {
-                  setShowPopup(false)
-                  setSelectedCommittee(null)
-                }}
-                className="text-gray-600 hover:text-gray-800 font-semibold"
-              >
-                Close
-              </button>
-            </div>
+      {/* 2026-27 Conferences + Club Photo */}
+      <section className="bg-blue-100 py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-4xl font-bold text-navy mb-12 text-center">
+            2026–27 Conferences
+          </h2>
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            {/* Conference List */}
+            <ul className="divide-y divide-navy/20">
+              {conferences.map((conf, idx) => (
+                <li key={idx} className="flex justify-between items-baseline py-4">
+                  <span className="text-2xl font-bold text-navy">{conf.name}</span>
+                  <span className="text-lg text-navy">{conf.date}</span>
+                </li>
+              ))}
+            </ul>
+            {
+                <img src="/media/IMG_3432.HEIC" alt="RCDSMUN club" className="w-full aspect-video object-cover rounded-xl shadow-lg" />
+            }
           </div>
         </div>
-      )}
+      </section>
+
+      {/* Awards */}
+      <section className="bg-white py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-4xl font-bold text-navy mb-12 text-center">
+            Awards Won by RCDS Delegates
+          </h2>
+          <div className="grid md:grid-cols-2 gap-8">
+            {awardsByConference.map((conf, idx) => (
+              <div key={idx} className="bg-blue-50 rounded-xl shadow-lg p-8 flex flex-col">
+                <h3 className="text-2xl font-bold text-navy">{conf.conference}</h3>
+                <p className="text-navy mb-6">{conf.date}</p>
+
+                <ul className="space-y-5 flex-grow">
+                  {conf.awards.map((a, i) => (
+                    <li key={i} className="flex items-start">
+                      <svg className="w-5 h-5 mr-3 flex-shrink-0 mt-1 text-navy" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
+                      </svg>
+                      <div>
+                        <p className="text-navy">
+                          <span className="font-bold">{a.winner}</span> — {a.award}
+                        </p>
+                        <p className="text-navy text-sm">as {a.role}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+
+                {conf.note && (
+                  <p className="text-navy text-sm italic mt-6 pt-4 border-t border-navy/20">
+                    {conf.note}
+                  </p>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
     </div>
   )
 }

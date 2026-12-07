@@ -23,7 +23,7 @@ function Footer({ setCurrentPage }) {
                 rel="noopener noreferrer"
                 className="inline-block bg-white text-navy px-6 py-2 rounded-lg font-semibold hover:bg-blue-100 transition"
               >
-                Register for RCDSMUNC I
+                Register for RCDSMUNC II
               </a>
             </div>
             <div>

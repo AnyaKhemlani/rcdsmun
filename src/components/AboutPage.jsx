@@ -26,16 +26,10 @@ function AboutPage() {
     }
   ]
 
-  const stats = [
-    { number: "4", label: "Conferences" },
-    { number: "103", label: "Members" },
-    { number: "4", label: "Major Awards Won in 2025/2026" }
-  ]
-
   return (
     <div className="bg-blue-50 min-h-screen py-12">
       {/* Meet the Team Section */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <h1 className="text-5xl font-bold text-navy mb-4 text-center">About Us</h1>
         <h2 className="text-3xl font-bold text-navy mb-12 text-center">Meet the Team</h2>
         
@@ -78,25 +72,6 @@ function AboutPage() {
               </div>
             </div>
           ))}
-        </div>
-      </section>
-
-      {/* Big Numbers Section */}
-      <section className="bg-white py-16">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold text-navy mb-12 text-center">By the Numbers</h2>
-          <div className="grid md:grid-cols-3 gap-12">
-            {stats.map((stat, idx) => (
-              <div key={idx} className="text-center">
-                <div className="text-6xl md:text-7xl font-bold text-navy mb-4">
-                  {stat.number}
-                </div>
-                <div className="text-xl text-navy font-semibold">
-                  {stat.label}
-                </div>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
     </div>
