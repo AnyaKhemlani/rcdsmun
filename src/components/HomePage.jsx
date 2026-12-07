@@ -6,6 +6,7 @@ function HomePage() {
   const [isDeleting, setIsDeleting] = useState(false)
   
   const topics = [
+    // Helena - this is for the typewriter thing at the top. It shuffles through these after the "Introducing: "
     "Zara Khemlani (Co-President)",
     "Kevin Neilinger (Co-President)",
     "Lillian Pereira (Vice President)",
@@ -15,14 +16,16 @@ function HomePage() {
     "Helena Pierry (Website Manager)",
     "Olivia Pierry (Middle School Outreach Coordinator)"
   ]
-
+  
   const stats = [
+    // this is where you will update the "big numbers" lol - you could try to automate the awards to total from the conferences below but lowk that may be overkill
     { number: "5", label: "Conferences" },
     { number: "80", label: "Members" },
     { number: "14", label: "Awards Won in 2026–27" }
   ]
 
   const conferences = [
+    // you can add in conferences or get rid of them here
     { name: "GHSMUN", date: "October 24th" },
     { name: "HoMMUNC", date: "November 1st" },
     { name: "SHCMUN", date: "December 6th" },
@@ -63,9 +66,18 @@ function HomePage() {
         { winner: "Zara Khemlani ‘27", award: "Honorable Mention", role: "The Iroquois Confederacy in the Pre-Revolutionary Crisis" },
         { winner: "Olivia Pierry ‘29", award: "Honorable Mention", role: "Katniss Everdeen in the Hunger Games Post-Rebellion Council" }
       ]
-    }
+    },
+    // { EXAMPLE FOR HELENA!
+    //   conference: "name",
+    //   date: "date",
+    //   awards: [
+    //     {winner: "name and year", award: "award title", role: "role played in conference"}
+    //   ]
+    // }
   ]
   
+//EVERYTHING BELOW HERE DON'T TOUCH IN MAIN WITHOUT ANYA PLS 
+//do experimenting in your own branch and we can review things together! tysm.
   useEffect(() => {
     const currentTopic = topics[currentTopicIndex]
     const typingSpeed = isDeleting ? 50 : 100
