@@ -17,7 +17,7 @@ function HomePage() {
   ]
 
   const stats = [
-    { number: "6", label: "Conferences" },
+    { number: "5", label: "Conferences" },
     { number: "80", label: "Members" },
     { number: "8", label: "Awards Won in 2026–27" }
   ]
@@ -26,7 +26,6 @@ function HomePage() {
     { name: "GHSMUN", date: "October 24th" },
     { name: "HoMMUNC", date: "November 1st" },
     { name: "SHCMUN", date: "December 6th" },
-    { name: "BronxSci", date: "December 12th" },
     { name: "CMUNCE", date: "January 14th - 17th" },
     { name: "RCDSMUNC", date: "April 3rd" }
   ]
@@ -51,6 +50,18 @@ function HomePage() {
         { winner: "Kevin Neilinger ‘27", award: "Verbal Commendation", role: "Egypt in IMF" },
         { winner: "Lavi Dao ‘29 & Ryan Chaice ‘29", award: "Verbal Commendation", role: "Japan in SOCHUM" },
         { winner: "Xavier Reilly ‘27 & Jayan Kesavan ‘30", award: "Verbal Commendation", role: "Egypt in SOCHUM" }
+      ]
+    },
+    {
+      conference: "SHCMUN",
+      date: "December 6th, 2026",
+      awards: [
+        { winner: "Lillian Pereira ‘27 ", award: "Best Delegate", role: "Johanna Mason in the Hunger Games Post-Rebellion Council" },
+        { winner: "Jayan Kasavan ‘30 and Jordana Ponticelli ‘30", award: "Best Delegates", role: "Thailand in Legal Policies in Human Trafficking" },
+        { winner: "Kevin Neilinger ‘27", award: "Outstanding Delegate", role: "The Kingdom of Spain in the Pre-Revolutionary Crisis " },
+        { winner: "Elias Taylor ‘30 and Ogden Hammond ‘29", award: "Outstanding Delegates", role: "Germany in Legal Policies in Human Trafficking" },
+        { winner: "Zara Khemlani ‘27", award: "Honorable Mention", role: "The Iroquois Confederacy in the Pre-Revolutionary Crisis" },
+        { winner: "Olivia Pierry ‘29", award: "Honorable Mention", role: "Katniss Everdeen in the Hunger Games Post-Rebellion Council" }
       ]
     }
   ]
@@ -172,7 +183,7 @@ function HomePage() {
           <h2 className="text-4xl font-bold text-navy mb-12 text-center">
             Awards Won by RCDS Delegates
           </h2>
-          <div className="grid md:grid-cols-2 gap-8">
+          <div className="grid md:grid-cols-3 gap-8">
             {awardsByConference.map((conf, idx) => (
               <div key={idx} className="bg-blue-50 rounded-xl shadow-lg p-8 flex flex-col">
                 <h3 className="text-2xl font-bold text-navy">{conf.conference}</h3>
@@ -181,9 +192,6 @@ function HomePage() {
                 <ul className="space-y-5 flex-grow">
                   {conf.awards.map((a, i) => (
                     <li key={i} className="flex items-start">
-                      <svg className="w-5 h-5 mr-3 flex-shrink-0 mt-1 text-navy" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
-                      </svg>
                       <div>
                         <p className="text-navy">
                           <span className="font-bold">{a.winner}</span> — {a.award}
