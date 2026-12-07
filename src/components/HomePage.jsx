@@ -160,7 +160,7 @@ function HomePage() {
               ))}
             </ul>
             {
-                <img src="/media/IMG_3432.HEIC" alt="RCDSMUN club" className="w-full aspect-video object-cover rounded-xl shadow-lg" />
+                <img src="/media/clubphoto.png" alt="RCDSMUN club" className="w-full aspect-video object-cover rounded-xl shadow-lg" />
             }
           </div>
         </div>
